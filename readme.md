@@ -167,24 +167,3 @@ A `typst compile` runs in one process, so one frame cannot use more than one cor
 ## LICENSE
 
 Copyright (C) 2026 Ivan Gaydardzhiev. *rv64emu* is distributed under the GNU General Public License, version 3 only. See *COPYING*.
-
-## STATUS
-
-Done and checked:
-
-- The core in *rv64.typ*, *alu64.typ*, and *rvc.typ*. It runs the real kernel, initramfs, and device tree from reset.
-- It matches Gryphus step for step on the first 3,000,000 steps of the real boot with the original device tree, and on the first 1,000,000 steps with *typst.dtb*, with all 934 and 203 changed pages equal. A run of 1,000,000 steps on a second machine ends at `pc` 0x8022d280, as Gryphus does.
-- The directed system tests, 60 random system programs, 51 random user programs, all 49152 compressed patterns, and the seven deliberate faults.
-- *tools/mkdtb.c*, whose output for the old names equals the original device tree byte for byte.
-- The PDF round trip and the self-clocking pair of watchers, as small spikes that carry a counter, not the machine.
-
-Measured: the plain interpreter runs 14,000 to 24,000 steps per second, and 3,000,000 steps of the real boot take about three and a half minutes. The boot needs about 85 million steps, so the plain core needs hours. The real boot dirties 3996 pages, about 16 MB, by the prompt.
-
-Not done:
-
-- *frame.typ*, the state in the PDF keywords, and the page chain across frames.
-- *keys.txt* input, the screen grid, *boot.sh*, *run.sh*, and the drivers for the real machine.
-- The block compiler. All numbers for it are estimates.
-- The renamed rootfs. The init script still says Gryphus. The device tree is renamed.
-- The comparison harness as a sh script. It is not in this tree.
-- No boot to the shell prompt has run in typst.
